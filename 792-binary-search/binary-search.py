@@ -1,19 +1,13 @@
-class Solution(object):
-    def search(self, nums, target):
-        """
-        :type nums: List[int]
-        :type target: int
-        :rtype: int
-        """
-        start = 0 
-        end = len(nums) -1
+class Solution:
+    def search(self, nums: list[int], target: int) -> int:
+        L, R = 0, len(nums)-1
 
-        while start <= end:
-            mid = (start + end)//2
-            if nums[mid] < target:
-                start = mid + 1
-            elif nums[mid] > target:
-                end = mid -1
+        while L <= R:
+            mid = (L+R)//2
+            if nums[mid] > target:
+                R = mid -1
+            elif nums[mid] < target:
+                L = mid +1
             else:
                 return mid
         

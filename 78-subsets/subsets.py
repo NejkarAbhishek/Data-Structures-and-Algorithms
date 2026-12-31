@@ -1,16 +1,16 @@
-class Solution(object):
-    def helper(self, i, subsets, curSet, nums):
-        if i >= len(nums):
-            subsets.append(list(curSet))
-            return
-        curSet.append(nums[i])
-        self.helper(i + 1, subsets, curSet, nums)
-        curSet.pop()
-        self.helper(i + 1, subsets, curSet, nums)
-
-    def subsets(self, nums):
+class Solution:
+    def subsets(self, nums: list[int]) -> list[list[int]]:
         subsets, curSet = [], []
-        self.helper(0, subsets, curSet, nums)
+        self.helper(0, nums, curSet, subsets)
         return subsets
 
-    
+    def helper(self, i, nums, curSet, subsets):
+        if i >= len(nums):
+            subsets.append(curSet.copy())
+            return
+        
+        curSet.append(nums[i])
+        self.helper(i+1, nums, curSet, subsets)
+        curSet.pop()
+
+        self.helper(i+1,nums, curSet, subsets)
